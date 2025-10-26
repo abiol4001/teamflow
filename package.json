@@ -1,0 +1,26 @@
+{
+  "name": "teamflow-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=@teamflow/frontend\" \"npm run dev --workspace=@teamflow/backend\"",
+    "build": "npm run build --workspaces",
+    "build:frontend": "npm run build --workspace=@teamflow/frontend",
+    "build:backend": "npm run build --workspace=@teamflow/backend",
+    "start:frontend": "npm run start --workspace=@teamflow/frontend",
+    "start:backend": "npm run start --workspace=@teamflow/backend",
+    "lint": "npm run lint --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
+
